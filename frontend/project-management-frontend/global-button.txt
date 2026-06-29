@@ -1,0 +1,10 @@
+--bg-primary: #0F0F0F;       /* main background */
+--bg-surface: #1A1A1A;       /* cards, sidebar */
+--bg-hover: #242424;         /* hover states */
+--border: #2E2E2E;           /* borders */
+--text-primary: #EDEDED;     /* headings */
+--text-secondary: #A0A0A0;   /* labels, hints */
+
+/* Accent — pick ONE */
+--accent-purple: #7C6FF7;    /* modern, unique */
+--accent-teal: #00C896;      /* fresh, energetic */

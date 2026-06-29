@@ -1,1 +1,31 @@
-<p>dashboard-component works!</p>
+<div class="p-6">
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <p class="text-[18px] font-medium text-[#EDEDED]">Dashboard</p>
+      <p class="text-[13px] text-[#A0A0A0] mt-1">{{ activeProjectsCount }} active projects</p>
+    </div>
+    <button
+      class="flex items-center gap-2 px-4 py-2 rounded-lg text-[14px] text-[#EDEDED] bg-[#7C6FF7] hover:bg-[#6A5FE0]" (click)="openAddProject()"
+    >
+      + New Project
+    </button>
+  </div>
+  <div class="flex gap-3 mb-6">
+    <div class="rounded-lg px-4 py-3 bg-[#1A1A1A] w-40">
+      <p class="text-[12px] text-[#A0A0A0] mb-1">Total Projects</p>
+      <p class="text-[24px] font-medium text-[#EDEDED]">{{ projects.length }}</p>
+    </div>
+    <div class="rounded-lg px-4 py-3 bg-[#1A1A1A] w-40">
+      <p class="text-[12px] text-[#A0A0A0] mb-1">Open Tasks</p>
+      <p class="text-[24px] font-medium text-[#EDEDED]">12</p>
+    </div>
+    <div class="rounded-lg px-4 py-3 bg-[#1A1A1A] w-40">
+      <p class="text-[12px] text-[#A0A0A0] mb-1">Completed</p>
+      <p class="text-[24px] font-medium text-[#EDEDED]">5</p>
+    </div>
+  </div>
+  <app-project-component [projects]="projects"></app-project-component>
+  @if(showAddProjects()){
+    <app-add-project (close)="showAddProjects.set(false)" (add)="projectAdded($event)"></app-add-project>
+  }
+</div>

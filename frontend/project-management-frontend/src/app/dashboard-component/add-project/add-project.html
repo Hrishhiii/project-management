@@ -1,0 +1,64 @@
+<!-- Overlay backdrop -->
+<div class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 backdrop-blur-xs">
+  <!-- Modal box -->
+  <div class="bg-[#1A1A1A] border border-[#2E2E2E] rounded-xl p-6 w-100 flex flex-col gap-4">
+    <!-- Modal header -->
+    <p class="text-[16px] font-medium text-[#EDEDED]">New Project</p>
+
+    <form (ngSubmit)="onSubmit()" class="flex flex-col gap-3">
+      <input
+        name="projectName"
+        [(ngModel)]="projectName"
+        placeholder="Project name"
+        class="bg-[#242424] border border-[#2E2E2E] rounded-lg px-3 py-2 text-[14px] text-[#EDEDED] placeholder:text-[#A0A0A0] outline-none focus:border-[#7C6FF7]"
+      />
+
+      <input
+        name="projectdescription"
+        [(ngModel)]="projectdescription"
+        placeholder="Description"
+        class="bg-[#242424] border border-[#2E2E2E] rounded-lg px-3 py-2 text-[14px] text-[#EDEDED] placeholder:text-[#A0A0A0] outline-none focus:border-[#7C6FF7]"
+      />
+
+      <select
+        name="projectStatus"
+        [(ngModel)]="projectstatus"
+        placeholder="Select Status"
+        class="bg-[#242424] border border-[#2E2E2E] rounded-lg px-3 py-2 text-[14px] text-[#EDEDED] outline-none focus:border-[#7C6FF7]"
+      >
+        <option value="" disabled>Select Status</option>
+        <option value="Active">Active</option>
+        <option value="On Hold">On Hold</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <select
+        name="projectpriority"
+        [(ngModel)]="projectpriority"
+        class="bg-[#242424] border border-[#2E2E2E] rounded-lg px-3 py-2 text-[14px] text-[#EDEDED] outline-none focus:border-[#7C6FF7]"
+      >
+        <option value="" disabled>Select Priority</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <!-- Buttons -->
+      <div class="flex justify-end gap-2 mt-2">
+        <button
+          type="button"
+          (click)="close.emit()"
+          class="px-4 py-2 rounded-lg text-[14px] text-[#A0A0A0] bg-[#242424] hover:bg-[#2E2E2E]"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="px-4 py-2 rounded-lg text-[14px] text-[#EDEDED] bg-[#7C6FF7] hover:bg-[#6A5FE0]"
+        >
+          Add Project
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
