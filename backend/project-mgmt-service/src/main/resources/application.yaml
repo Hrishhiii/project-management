@@ -1,0 +1,19 @@
+server:
+  port: 8081   # Port on which your application will run
+
+spring:
+  application:
+    name: ProjectManagement
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ProjectMgmtDB
+    username: postgres
+    password: '#kiddos261'
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
