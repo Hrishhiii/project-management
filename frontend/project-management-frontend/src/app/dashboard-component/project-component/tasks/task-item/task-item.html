@@ -1,0 +1,13 @@
+<div class="rounded-lg bg-[#1A1A1A] border border-[#2E2E2E] px-4 py-3 mb-2">
+  <div class="flex justify-between items-center">
+    <p class="text-[13px] text-[#EDEDED]">{{ task().title }}</p>
+    <span 
+      class="text-[11px] px-2 py-1 rounded-md"
+      [class.bg-\[\#2A1F0D\]]="task().priority === 'High'"
+      [class.text-\[\#F5A623\]]="task().priority === 'High'"
+      [class.bg-\[\#1F1F1F\]]="task().priority !== 'High'"
+      [class.text-\[\#A0A0A0\]]="task().priority !== 'High'">
+      {{ task().priority }}
+    </span>
+  </div>
+</div>

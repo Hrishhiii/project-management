@@ -1,0 +1,45 @@
+<div>
+
+  <!-- Header with back button -->
+  <div class="flex items-center gap-3 mb-6">
+    <button 
+      (click)="goback()"
+      class="text-[13px] text-[#A0A0A0] hover:text-[#EDEDED]">
+      ← Back
+    </button>
+    <p class="text-[16px] font-medium text-[#EDEDED]">{{ project().name }}</p>
+  </div>
+
+  <!-- Tasks grouped by status -->
+  <div class="flex flex-col gap-6">
+
+    <div>
+      <p class="text-[11px] text-[#A0A0A0] uppercase tracking-widest mb-2">To do</p>
+      @for (task of project().tasks; track task.id) {
+        @if (task.status === 'todo') {
+          <app-task-item [task]="task" />
+        }
+      }
+    </div>
+
+    <div>
+      <p class="text-[11px] text-[#A0A0A0] uppercase tracking-widest mb-2">In progress</p>
+      @for (task of project().tasks; track task.id) {
+        @if (task.status === 'inprogress') {
+          <app-task-item [task]="task" />
+        }
+      }
+    </div>
+
+    <div>
+      <p class="text-[11px] text-[#A0A0A0] uppercase tracking-widest mb-2">Done</p>
+      @for (task of project().tasks; track task.id) {
+        @if (task.status === 'done') {
+          <app-task-item [task]="task" />
+        }
+      }
+    </div>
+
+  </div>
+
+</div>
